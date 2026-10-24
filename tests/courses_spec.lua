@@ -43,12 +43,12 @@ describe("vim-master.courses.loader", function()
     assert.are.equal("lv1_motion", fallback.id)
   end)
 
-  it("verifies all 100 problems in lv1_motion and lv2_textobj reach target via ideal_keys", function()
+  it("verifies all 100 problems in lv1_motion, lv2_textobj, and lv3_multi reach target via ideal_keys", function()
     local buf = vim.api.nvim_create_buf(false, true)
     vim.api.nvim_set_current_buf(buf)
     local win = vim.api.nvim_get_current_win()
 
-    for _, course_id in ipairs({ "lv1_motion", "lv2_textobj" }) do
+    for _, course_id in ipairs({ "lv1_motion", "lv2_textobj", "lv3_multi" }) do
       local course = loader.get_course(course_id)
       assert.are.equal(100, #course.problems, "Expected 100 problems in " .. course_id)
 
@@ -65,7 +65,7 @@ describe("vim-master.courses.loader", function()
         vim.api.nvim_win_set_cursor(win, p.cursor or { 1, 0 })
 
         local keys = vim.api.nvim_replace_termcodes(p.ideal_keys, true, false, true)
-        vim.api.nvim_feedkeys(keys, "nx", false)
+        vim.api.nvim_feedkeys(keys, "ntx", false)
 
         local result_lines = vim.api.nvim_buf_get_lines(buf, 0, -1, false)
         local result_text = table.concat(result_lines, "\n")

@@ -9,7 +9,7 @@ return {
   },
   lv3_multi = {
     name = "Lv.3: 複数行・一括編集",
-    description = "矩形選択(<C-v>), 行結合(J)",
+    description = "矩形選択(<C-v>), cgn連続置換, g<C-a>連番, :norm, :sort, マクロ (全100問)",
   },
   practical_refactor = {
     name = "実践①: コードリファクタリング",
