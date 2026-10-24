@@ -1,0 +1,10 @@
+# Dependencies
+.deps/
+
+# Swap and temporary files
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
