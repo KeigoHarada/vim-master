@@ -2,6 +2,7 @@ local config = require("vim-master.config")
 local loader = require("vim-master.courses.loader")
 local ui = require("vim-master.ui")
 local engine = require("vim-master.engine")
+local i18n = require("vim-master.i18n")
 
 local M = {}
 
@@ -17,7 +18,7 @@ function M.open(course_id)
 
   local courses = loader.get_courses()
   if #courses == 0 then
-    vim.notify("[VimMaster] コースが見つかりません", vim.log.levels.WARN)
+    vim.notify(i18n.t("no_courses"), vim.log.levels.WARN)
     return
   end
 

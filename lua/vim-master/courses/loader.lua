@@ -1,7 +1,22 @@
 local storage = require("vim-master.storage")
 local config = require("vim-master.config")
+local i18n = require("vim-master.i18n")
 
 local M = {}
+
+-- 複数のパートモジュールから問題配列を結合するヘルパー
+function M.merge_parts(part_modules)
+  local problems = {}
+  for _, mod_name in ipairs(part_modules) do
+    local ok, part = pcall(require, mod_name)
+    if ok and type(part) == "table" then
+      for _, p in ipairs(part) do
+        table.insert(problems, p)
+      end
+    end
+  end
+  return problems
+end
 
 -- 組み込みコースの定義
 local builtin_courses = {
@@ -18,7 +33,7 @@ function M.get_courses()
   for _, mod_name in ipairs(builtin_courses) do
     local ok, course = pcall(require, mod_name)
     if ok and course then
-      table.insert(courses, course)
+      table.insert(courses, i18n.localize_course(course))
     end
   end
 
@@ -38,7 +53,7 @@ function M.get_courses()
           if not course.name then
             course.name = "Custom: " .. course.id
           end
-          table.insert(courses, course)
+          table.insert(courses, i18n.localize_course(course))
         end
       end
     end

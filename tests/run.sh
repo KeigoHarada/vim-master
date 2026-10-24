@@ -12,4 +12,4 @@ if [ ! -d ".deps/plenary.nvim" ]; then
 fi
 
 echo "Running VimMaster unit tests with plenary.busted..."
-nvim --headless -u tests/minimal_init.lua -c "PlenaryBustedDirectory tests { minimal_init = 'tests/minimal_init.lua' }"
+NVIM_LOG_FILE=/dev/null nvim --headless -i NONE -u tests/minimal_init.lua -c "PlenaryBustedDirectory tests { minimal_init = 'tests/minimal_init.lua' }"

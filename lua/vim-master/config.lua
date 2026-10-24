@@ -1,6 +1,7 @@
 local M = {}
 
 M.defaults = {
+  lang = "ja",
   keymaps = {
     submit = "<CR>",
     reset = "<C-c>r",

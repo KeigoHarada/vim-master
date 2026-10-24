@@ -1,0 +1,17 @@
+return {
+  menu_subtitle = "   達人までの道筋",
+  menu_title = " Course Select ",
+  menu_footer = "   <Enter>: Select    j/k: Move    1-5: Direct    s: Stats    q: Quit",
+  no_courses = "[VimMaster] コースが見つかりません",
+  not_match = " Not match yet",
+  result_title = " Result ",
+  result_clear = "   CLEAR!",
+  result_explanation_header = "   【解説】",
+  result_no_explanation = "なし",
+  result_footer = "   <Enter>/n: Next    r: Retry    q: Quit",
+  stats_title = " Statistics ",
+  stats_subtitle = "   学習記録",
+  stats_problem_header = "   [問題別 ベスト記録]",
+  stats_uncleared = "[未クリア]",
+  stats_footer = "   j/k: Scroll    q/<Esc>: Close",
+}
